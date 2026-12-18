@@ -80,7 +80,7 @@ Tested against real MCP servers and hosted Nemotron models: three servers in one
   <img src="https://github-readme-stats.vercel.app/api?username=VasisthaVed&show_icons=true&theme=tokyonight&hide_border=true&hide=stars,issues&hide_rank=true" alt="GitHub stats" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=VasisthaVed&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" alt="Top languages" />
   <br/>
-  <img src="https://github-readme-streak-stats.demolab.com?user=VasisthaVed&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+  <img src="https://streak-stats.demolab.com?user=VasisthaVed&theme=tokyonight&hide_border=true" alt="GitHub streak" />
 </div>
 
 ---
