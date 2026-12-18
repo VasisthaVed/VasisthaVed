@@ -20,37 +20,59 @@
 
 Security-minded engineer building tools where **AI meets security** - gateways that catch adversarial input, auditors that explain cloud misconfigurations, and tooling that makes what an agent did observable.
 
-- **Currently building:** [mcpflight](https://github.com/VasisthaVed/mcpflight) - MCP traffic capture, context-tax measurement, replay and verification in Rust *(pre-release)*
-- **Interests:** LLM security (prompt injection, adversarial normalization, homoglyph detection), cloud & application security, MCP/agent observability
+- **Shipped:** [mcpflight](https://github.com/VasisthaVed/mcpflight) `v0.2.0` - observability for MCP. Captures, measures, replays and verifies agent tool traffic. Rust, on [crates.io](https://crates.io/crates/mcpflight) and [GitHub Releases](https://github.com/VasisthaVed/mcpflight/releases).
+- **Interests:** LLM security (prompt injection, adversarial normalization, homoglyph detection), cloud & application security, MCP / agent observability
 - **Toolbox:** Python for fast iteration, Rust when it has to be one reliable binary
 - **Open to:** collaborating on security tooling for agents and developer workflows
-- **Ask me about:** MCP observability, LLM guardrails, AWS security auditing, scanner triage
+- **Ask me about:** MCP observability, context tax, LLM guardrails, AWS security auditing, scanner triage
+
+## Now shipping: mcpflight
+
+Every agent stack pays a hidden tax: tool schemas in the context window, slow tool calls, silent empty results, and no record of what the agent actually sent. `mcpflight` wraps any MCP server and answers those questions locally - redacted by default, replayable offline.
+
+<p>
+  <a href="https://crates.io/crates/mcpflight"><img src="https://img.shields.io/crates/v/mcpflight?style=flat-square&color=8B5CF6" alt="crates.io version" /></a>
+  <a href="https://crates.io/crates/mcpflight"><img src="https://img.shields.io/crates/d/mcpflight?style=flat-square" alt="crates.io downloads" /></a>
+  <a href="https://github.com/VasisthaVed/mcpflight/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VasisthaVed/mcpflight/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
+  <a href="https://github.com/VasisthaVed/mcpflight/blob/main/LICENSE-APACHE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License" /></a>
+</p>
+
+```bash
+cargo install mcpflight
+
+mcpflight wrap -- npx -y @modelcontextprotocol/server-filesystem .
+mcpflight stats     # per-tool latency, error rate, context tax
+mcpflight verify    # drift-check the live server against the recording
+mcpflight replay    # re-run the recorded session offline
+```
+
+Tested against real MCP servers and hosted Nemotron models: three servers in one working session, 39 frames, **0 dropped**, per-tool latency from 0.4 ms (file ops) to 20 s (model calls), with tool errors and malformed frames classified correctly.
+
+## Selected work
+
+| Project | What it does | State |
+|---|---|---|
+| [**mcpflight**](https://github.com/VasisthaVed/mcpflight) | MCP traffic capture, context-tax measurement, replay and drift verification. Single Rust binary, SQLite sessions, keyed manifest hashes. | `v0.2.0` released |
+| [**siftsec**](https://github.com/VasisthaVed/siftsec) | Turns 200 scanner findings into the handful an attacker can actually reach - dedup across scanners, reachability graph, prioritized output. | `v0.1` - ingest, dedup, reachability shipped |
+| [**CloudGuard-AI**](https://github.com/VasisthaVed/CloudGuard-AI) | AWS CSPM CLI: multi-region scans, CIS IAM checks, plain-English findings, interactive follow-ups, auto-fix scripts, network sanitisation before any API call. | `v2.0` - 35 tests |
+| [**PromptGuard**](https://github.com/VasisthaVed/PromptGuard) | LLM input defense: adversarial normalization (Base64/URL/hex/rot13), homoglyph and script-mixing detection, session-level probe tracking, forensic reports. | library + CLI |
+| [**proofpost-pipeline**](https://github.com/VasisthaVed/proofpost-pipeline) | Deterministic fact compiler that turns verified engineering activity into reviewable posts. AI extracts, a human approves, nothing publishes unapproved. | `v1.2` |
+| [**network-security-monitoring**](https://github.com/VasisthaVed/network-security-monitoring) | NSM and threat detection: FastAPI + React dashboard, ML anomaly detection, Suricata integration, alerting. | early |
+
+### Also in the workshop
+
+| Project | What it does |
+|---|---|
+| [deepfake-detector](https://github.com/VasisthaVed/deepfake-detector) | Lightweight deepfake detection for ordinary PCs - HuggingFace ViT model, confidence scoring, local dashboard. |
+| [NIDS](https://github.com/VasisthaVed/NIDS) | ML network intrusion detection - real-time capture, 42 flow features, XGBoost detection, dashboard. |
+| [password-manager](https://github.com/VasisthaVed/password-manager) | Offline password manager - encrypted SQLite vault, generator, strength meter, Tkinter UI. |
+| [Aira](https://github.com/VasisthaVed/Aira) | Local-first personalization layer for LLMs - intent analysis, model routing, profile-aware prompts. |
 
 ## Tech Stack
 
 <div align="center">
   <img src="https://skillicons.dev/icons?i=py,rust,aws,sqlite,git,github,githubactions&theme=dark" alt="Python, Rust, AWS, SQLite, Git, GitHub, GitHub Actions" />
 </div>
-
-## Featured Projects
-
-<div align="center">
-  <a href="https://github.com/VasisthaVed/mcpflight"><img src="https://github-readme-stats.vercel.app/api/pin/?username=VasisthaVed&repo=mcpflight&theme=tokyonight&hide_border=true" width="48%" alt="mcpflight" /></a>
-  <a href="https://github.com/VasisthaVed/CloudGuard-AI"><img src="https://github-readme-stats.vercel.app/api/pin/?username=VasisthaVed&repo=CloudGuard-AI&theme=tokyonight&hide_border=true" width="48%" alt="CloudGuard-AI" /></a>
-  <a href="https://github.com/VasisthaVed/PromptGuard"><img src="https://github-readme-stats.vercel.app/api/pin/?username=VasisthaVed&repo=PromptGuard&theme=tokyonight&hide_border=true" width="48%" alt="PromptGuard" /></a>
-  <a href="https://github.com/VasisthaVed/siftsec"><img src="https://github-readme-stats.vercel.app/api/pin/?username=VasisthaVed&repo=siftsec&theme=tokyonight&hide_border=true" width="48%" alt="siftsec" /></a>
-  <a href="https://github.com/VasisthaVed/Aira"><img src="https://github-readme-stats.vercel.app/api/pin/?username=VasisthaVed&repo=Aira&theme=tokyonight&hide_border=true" width="48%" alt="Aira" /></a>
-  <a href="https://github.com/VasisthaVed/proofpost-pipeline"><img src="https://github-readme-stats.vercel.app/api/pin/?username=VasisthaVed&repo=proofpost-pipeline&theme=tokyonight&hide_border=true" width="48%" alt="proofpost-pipeline" /></a>
-</div>
-
-### Also in the workshop
-
-| Project | What it does |
-|---|---|
-| [deepfake-detector](https://github.com/VasisthaVed/deepfake-detector) | Lightweight deepfake detection for regular PCs - HuggingFace ViT model, confidence scoring, local dashboard. |
-| [network-security-monitoring](https://github.com/VasisthaVed/network-security-monitoring) | Network Security Monitoring & Threat Detection: FastAPI + React dashboard, ML anomaly detection, Suricata, real-time alerts. |
-| [NIDS](https://github.com/VasisthaVed/NIDS) | ML-based Network Intrusion Detection System - real-time packet capture, flow feature extraction, gradient-boosted detection, dashboard. |
-| [password-manager](https://github.com/VasisthaVed/password-manager) | Secure offline password manager in Python - encrypted SQLite vault, password generator, strength meter, Tkinter UI. |
 
 ## GitHub Activity
 
