@@ -53,7 +53,7 @@ Tested against real MCP servers and hosted Nemotron models: three servers in one
 | Project | What it does | State |
 |---|---|---|
 | [**mcpflight**](https://github.com/VasisthaVed/mcpflight) | MCP traffic capture, context-tax measurement, replay and drift verification. Single Rust binary, SQLite sessions, keyed manifest hashes. | `v0.2.0` released |
-| [**siftsec**](https://github.com/VasisthaVed/siftsec) | Turns 200 scanner findings into the handful an attacker can actually reach - dedup across scanners, reachability graph, prioritized output. | `v0.1` - ingest, dedup, reachability shipped |
+| [**siftsec**](https://github.com/VasisthaVed/siftsec) | Dedupes findings from the scanners you already run and computes reachability to sensitive data with a witness path. | `v0.1` - ingest, dedup, reachability graph shipped (CLI + prioritization in `v0.2`) |
 | [**CloudGuard-AI**](https://github.com/VasisthaVed/CloudGuard-AI) | AWS CSPM CLI: multi-region scans, CIS IAM checks, plain-English findings, interactive follow-ups, auto-fix scripts, network sanitisation before any API call. | `v2.0` - 35 tests |
 | [**PromptGuard**](https://github.com/VasisthaVed/PromptGuard) | LLM input defense: adversarial normalization (Base64/URL/hex/rot13), homoglyph and script-mixing detection, session-level probe tracking, forensic reports. | library + CLI |
 | [**proofpost-pipeline**](https://github.com/VasisthaVed/proofpost-pipeline) | Deterministic fact compiler that turns verified engineering activity into reviewable posts. AI extracts, a human approves, nothing publishes unapproved. | `v1.2` |
@@ -80,7 +80,7 @@ Tested against real MCP servers and hosted Nemotron models: three servers in one
   <img src="https://github-readme-stats.vercel.app/api?username=VasisthaVed&show_icons=true&theme=tokyonight&hide_border=true&hide=stars,issues&hide_rank=true" alt="GitHub stats" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=VasisthaVed&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" alt="Top languages" />
   <br/>
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=VasisthaVed&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+  <img src="https://github-readme-streak-stats.demolab.com?user=VasisthaVed&theme=tokyonight&hide_border=true" alt="GitHub streak" />
 </div>
 
 ---
