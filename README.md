@@ -55,18 +55,8 @@ Tested against real MCP servers and hosted Nemotron models: three servers in one
 | [**mcpflight**](https://github.com/VasisthaVed/mcpflight) | MCP traffic capture, context-tax measurement, replay and drift verification. Single Rust binary, SQLite sessions, keyed manifest hashes. | `v0.2.0` released |
 | [**siftsec**](https://github.com/VasisthaVed/siftsec) | Dedupes findings from the scanners you already run and computes reachability to sensitive data with a witness path. | `v0.1` - ingest, dedup, reachability graph shipped (CLI + prioritization in `v0.2`) |
 | [**CloudGuard-AI**](https://github.com/VasisthaVed/CloudGuard-AI) | AWS CSPM CLI: multi-region scans, CIS IAM checks, plain-English findings, interactive follow-ups, auto-fix scripts, network sanitisation before any API call. | `v2.0` - 35 tests |
-| [**PromptGuard**](https://github.com/VasisthaVed/PromptGuard) | LLM input defense: adversarial normalization (Base64/URL/hex/rot13), homoglyph and script-mixing detection, session-level probe tracking, forensic reports. | library + CLI |
+| [**PromptGuard**](https://github.com/VasisthaVed/PromptGuard) | LLM input defense: adversarial normalization (Base64/URL/hex/rot13), homoglyph and script-mixing detection, session-level probe tracking, HTML/JSON reports. | library + CLI |
 | [**proofpost-pipeline**](https://github.com/VasisthaVed/proofpost-pipeline) | Deterministic fact compiler that turns verified engineering activity into reviewable posts. AI extracts, a human approves, nothing publishes unapproved. | `v1.2` |
-| [**network-security-monitoring**](https://github.com/VasisthaVed/network-security-monitoring) | NSM and threat detection: FastAPI + React dashboard, ML anomaly detection, Suricata integration, alerting. | early |
-
-### Also in the workshop
-
-| Project | What it does |
-|---|---|
-| [deepfake-detector](https://github.com/VasisthaVed/deepfake-detector) | Lightweight deepfake detection for ordinary PCs - HuggingFace ViT model, confidence scoring, local dashboard. |
-| [NIDS](https://github.com/VasisthaVed/NIDS) | ML network intrusion detection - real-time capture, 42 flow features, XGBoost detection, dashboard. |
-| [password-manager](https://github.com/VasisthaVed/password-manager) | Offline password manager - encrypted SQLite vault, generator, strength meter, Tkinter UI. |
-| [Aira](https://github.com/VasisthaVed/Aira) | Local-first personalization layer for LLMs - intent analysis, model routing, profile-aware prompts. |
 
 ## Tech Stack
 
